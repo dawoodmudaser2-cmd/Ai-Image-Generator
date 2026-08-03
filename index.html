@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Image Generator - Create Stunning Visuals</title>
+  <meta name="description" content="Professional AI-powered text-to-image generator. Create stunning visuals with advanced AI technology." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Animated Background ===== -->
+  <div class="animated-bg" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="AI Image Generator Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+          <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
+          <circle cx="12" cy="12" r="10" opacity="0.3" />
+        </svg>
+        <span class="gradient-text">AI Image Studio</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Main navigation">
+        <button id="theme-toggle" class="btn btn-secondary btn-icon" aria-label="Toggle theme">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="container" style="padding-top:2rem;padding-bottom:3rem">
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero fade-in" aria-label="Hero">
+      <div class="hero-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Powered by AI
+      </div>
+
+      <h1>
+        <span class="gradient-text">AI Image Generator</span>
+      </h1>
+      <p>Transform your imagination into stunning visuals. Enter a prompt, choose your style, and let AI create magic.</p>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="max-width:600px;margin:0 auto">
+        <div class="glass-card stat-card">
+          <span class="stat-icon">🎨</span>
+          <div class="stat-value" id="stat-images">0</div>
+          <div class="stat-label">Images</div>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon">📝</span>
+          <div class="stat-value" id="stat-prompts">0</div>
+          <div class="stat-label">Prompts</div>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon">⭐</span>
+          <div class="stat-value" id="stat-favorites">0</div>
+          <div class="stat-label">Favorites</div>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon">💾</span>
+          <div class="stat-value" id="stat-storage">0 KB</div>
+          <div class="stat-label">Storage</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Generator Form ===== -->
+    <section class="glass" style="padding:1.5rem;margin-top:1.5rem" aria-label="Image Generator">
+
+      <div class="grid-2">
+        <!-- Left Column -->
+        <div>
+
+          <!-- Prompt Input -->
+          <div class="form-group">
+            <label for="prompt-input" class="form-label">
+              Prompt
+              <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(required)</span>
+            </label>
+            <textarea id="prompt-input" class="form-textarea" rows="4" placeholder="Describe the image you want to create... e.g., A serene lakeside cabin at sunset with misty mountains" aria-required="true"></textarea>
+          </div>
+
+          <!-- Negative Prompt -->
+          <div class="form-group">
+            <label for="negative-prompt" class="form-label">
+              Negative Prompt
+              <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(optional)</span>
+            </label>
+            <input id="negative-prompt" type="text" class="form-input" placeholder="No blur, low quality, watermark, text, extra fingers" />
+          </div>
+
+          <!-- Image Style -->
+          <div class="form-group">
+            <label class="form-label">Image Style</label>
+            <div class="style-chips" role="radiogroup" aria-label="Select image style">
+              <button type="button" class="style-chip active" data-style="Realistic" role="radio" aria-checked="true">Realistic</button>
+              <button type="button" class="style-chip" data-style="Anime" role="radio" aria-checked="false">Anime</button>
+              <button type="button" class="style-chip" data-style="Cinematic" role="radio" aria-checked="false">Cinematic</button>
+              <button type="button" class="style-chip" data-style="Fantasy" role="radio" aria-checked="false">Fantasy</button>
+              <button type="button" class="style-chip" data-style="Digital Art" role="radio" aria-checked="false">Digital Art</button>
+              <button type="button" class="style-chip" data-style="Cartoon" role="radio" aria-checked="false">Cartoon</button>
+              <button type="button" class="style-chip" data-style="Cyberpunk" role="radio" aria-checked="false">Cyberpunk</button>
+              <button type="button" class="style-chip" data-style="Oil Painting" role="radio" aria-checked="false">Oil Painting</button>
+              <button type="button" class="style-chip" data-style="Watercolor" role="radio" aria-checked="false">Watercolor</button>
+              <button type="button" class="style-chip" data-style="Pixel Art" role="radio" aria-checked="false">Pixel Art</button>
+              <button type="button" class="style-chip" data-style="3D Render" role="radio" aria-checked="false">3D Render</button>
+              <button type="button" class="style-chip" data-style="Sketch" role="radio" aria-checked="false">Sketch</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
+            <button id="generate-btn" class="btn btn-primary btn-lg" style="flex:2;min-width:160px" aria-label="Generate image">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
+              Generate
+            </button>
+            <button id="clear-btn" class="btn btn-secondary" aria-label="Clear prompt">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Clear
+            </button>
+            <button id="copy-btn" class="btn btn-secondary" aria-label="Copy prompt">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button id="fav-btn" class="btn btn-secondary" aria-label="Add to favorites">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+
+          <!-- Prompt Suggestions -->
+          <div class="form-group" style="margin-top:0.75rem">
+            <label class="form-label">Quick Suggestions</label>
+            <div id="suggestions" class="suggestion-chips"></div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+
+          <!-- Aspect Ratio -->
+          <div class="form-group">
+            <label class="form-label">Aspect Ratio</label>
+            <div class="ratio-buttons" role="radiogroup" aria-label="Select aspect ratio">
+              <button type="button" class="ratio-btn active" data-ratio="1:1" role="radio" aria-checked="true">
+                <span class="ratio-icon"></span>
+                Square 1:1
+              </button>
+              <button type="button" class="ratio-btn" data-ratio="2:3" role="radio" aria-checked="false">
+                <span class="ratio-icon"></span>
+                Portrait 2:3
+              </button>
+              <button type="button" class="ratio-btn" data-ratio="16:9" role="radio" aria-checked="false">
+                <span class="ratio-icon"></span>
+                Landscape 16:9
+              </button>
+            </div>
+          </div>
+
+          <!-- Quality -->
+          <div class="form-group">
+            <label class="form-label">Image Quality</label>
+            <div class="quality-buttons" role="radiogroup" aria-label="Select image quality">
+              <button type="button" class="quality-btn" data-quality="Standard" role="radio" aria-checked="false">Standard</button>
+              <button type="button" class="quality-btn active" data-quality="HD" role="radio" aria-checked="true">HD</button>
+              <button type="button" class="quality-btn" data-quality="Ultra HD" role="radio" aria-checked="false">Ultra HD</button>
+            </div>
+          </div>
+
+          <!-- Creativity -->
+          <div class="form-group">
+            <label for="creativity-slider" class="form-label">
+              Creativity: <span id="creativity-value" style="color:var(--primary-light);font-weight:700">50</span>%
+            </label>
+            <input id="creativity-slider" type="range" min="0" max="100" value="50" aria-label="Creativity level" />
+            <div style="display:flex;justify-content:space-between;font-size:0.6875rem;color:var(--text-muted);margin-top:0.25rem">
+              <span>Conservative</span>
+              <span>Balanced</span>
+              <span>Creative</span>
+            </div>
+          </div>
+
+          <!-- Templates -->
+          <div class="form-group">
+            <label class="form-label">Prompt Templates</label>
+            <div class="template-select">
+              <button id="template-btn" type="button" class="btn btn-secondary" style="width:100%;justify-content:space-between">
+                <span>Choose a template...</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="template-dropdown" class="template-dropdown"></div>
+            </div>
+          </div>
+
+          <!-- Drag & Drop -->
+          <div class="form-group">
+            <div id="drag-zone" class="drag-zone" role="button" tabindex="0" aria-label="Drop a text file to load prompt">
+              <span class="drag-zone-icon">📄</span>
+              <div class="drag-zone-text">Drop a .txt file here to load a prompt</div>
+            </div>
+          </div>
+
+          <!-- Random Prompt -->
+          <button id="random-btn" type="button" class="btn btn-secondary" style="width:100%">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            Random Prompt
+          </button>
+        </div>
+      </div>
+
+      <!-- Thought Process -->
+      <div id="thought-process" class="thought-process" role="log" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== Result Section ===== -->
+    <section class="glass" style="padding:1.5rem;margin-top:1.5rem" aria-label="Generated Image">
+      <div class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Result
+      </div>
+      <div id="image-result" class="image-result">
+        <div class="image-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p>Your generated image will appear here</p>
+          <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--text-muted)">Enter a prompt and click Generate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery / History / Favorites ===== -->
+    <section class="glass" style="padding:1.5rem;margin-top:1.5rem" aria-label="Gallery and History">
+
+      <div class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Collection
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Collection tabs">
+        <button id="gallery-tab" class="tab active" role="tab" aria-selected="true" aria-controls="gallery-section">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Gallery
+        </button>
+        <button id="history-tab" class="tab" role="tab" aria-selected="false" aria-controls="history-section">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          History
+        </button>
+        <button id="fav-tab" class="tab" role="tab" aria-selected="false" aria-controls="favorites-section">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Favorites
+        </button>
+      </div>
+
+      <div style="margin-top:1rem">
+        <!-- Gallery Tab Content -->
+        <div id="gallery-section" role="tabpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+            <span style="font-size:0.8125rem;color:var(--text-muted)">Your generated images</span>
+            <button id="clear-gallery-btn" class="btn btn-sm btn-danger" aria-label="Clear all images">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear All
+            </button>
+          </div>
+          <div id="gallery-empty" class="gallery-empty">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <p>No images generated yet</p>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+
+        <!-- History Tab Content -->
+        <div id="history-section" role="tabpanel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+            <span style="font-size:0.8125rem;color:var(--text-muted)">Recent prompts</span>
+            <button class="btn btn-sm btn-danger" onclick="Storage.clearPromptHistory();App.loadHistory();UI.showToast('History cleared','info')" aria-label="Clear history">
+              Clear All
+            </button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- Favorites Tab Content -->
+        <div id="favorites-section" role="tabpanel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+            <span style="font-size:0.8125rem;color:var(--text-muted)">Your favorite prompts</span>
+            <button class="btn btn-sm btn-danger" onclick="Storage.clearFavorites();App.loadFavorites();UI.showToast('Favorites cleared','info')" aria-label="Clear favorites">
+              Clear All
+            </button>
+          </div>
+          <div id="favorites-list" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section class="glass" style="padding:1.5rem;margin-top:1.5rem" aria-label="API Settings">
+      <div class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </div>
+
+      <div class="grid-2">
+        <!-- Hugging Face Settings -->
+        <div class="form-group">
+          <label for="hf-token-input" class="form-label">Hugging Face Token</label>
+          <div style="display:flex;gap:0.5rem">
+            <input id="hf-token-input" type="password" class="form-input" placeholder="hf_..." style="font-family:monospace" />
+            <button id="save-hf-btn" class="btn btn-primary" aria-label="Save HF settings">Save</button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem">
+            Get a free token from
+            <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer" style="color:var(--primary-light)">huggingface.co/settings/tokens</a>
+          </p>
+        </div>
+
+        <!-- HF Model -->
+        <div class="form-group">
+          <label for="hf-model-input" class="form-label">
+            Hugging Face Model
+            <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(optional)</span>
+          </label>
+          <input id="hf-model-input" type="text" class="form-input" value="black-forest-labs/FLUX.1-dev" style="font-family:monospace" />
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem">
+            Currently using FLUX.1 Dev. Change to any HF text-to-image model.
+          </p>
+        </div>
+
+        <!-- Replicate API Key -->
+        <div class="form-group">
+          <label for="replicate-key-input" class="form-label">Replicate API Key</label>
+          <div style="display:flex;gap:0.5rem">
+            <input id="replicate-key-input" type="password" class="form-input" placeholder="r8_..." style="font-family:monospace" />
+            <button id="save-replicate-key-btn" class="btn btn-primary" aria-label="Save Replicate key">Save</button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem">
+            Get a key from <a href="https://replicate.com/account/api-tokens" target="_blank" rel="noopener noreferrer" style="color:var(--primary-light)">replicate.com/account/api-tokens</a>
+          </p>
+        </div>
+
+        <!-- Replicate Model -->
+        <div class="form-group">
+          <label for="replicate-model-input" class="form-label">
+            Replicate Model
+            <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(optional)</span>
+          </label>
+          <input id="replicate-model-input" type="text" class="form-input" value="black-forest-labs/flux-dev" style="font-family:monospace" />
+        </div>
+
+        <!-- Image Generation Endpoint -->
+        <div class="form-group">
+          <label for="endpoint-input" class="form-label">
+            Custom API Endpoint
+            <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(optional)</span>
+          </label>
+          <div style="display:flex;gap:0.5rem">
+            <input id="endpoint-input" type="url" class="form-input" placeholder="Custom image generation API URL" style="font-family:monospace" />
+            <button id="save-endpoint-btn" class="btn btn-primary" aria-label="Save endpoint">Save</button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem">
+            Overrides Hugging Face if set. Leave empty for default.
+          </p>
+        </div>
+
+        <!-- CORS Proxy -->
+        <div class="form-group">
+          <label for="cors-proxy-input" class="form-label">
+            CORS Proxy URL
+            <span style="color:var(--text-muted);font-weight:400;font-size:0.75rem">(optional, fix browser CORS)</span>
+          </label>
+          <div style="display:flex;gap:0.5rem">
+            <input id="cors-proxy-input" type="url" class="form-input" placeholder="https://corsproxy.io/?" style="font-family:monospace" />
+            <button id="save-cors-proxy-btn" class="btn btn-primary" aria-label="Save CORS proxy">Save</button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem">
+            Hugging Face blocks browser requests. Use a CORS proxy like <strong>corsproxy.io/?</strong> to bypass.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Keyboard Shortcuts ===== -->
+    <section class="glass" style="padding:1.5rem;margin-top:1.5rem" aria-label="Keyboard shortcuts">
+      <div class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01"/></svg>
+        Keyboard Shortcuts
+      </div>
+      <div class="shortcuts-list">
+        <span class="shortcut-item"><kbd class="kbd">Ctrl + Enter</kbd> Generate</span>
+        <span class="shortcut-item"><kbd class="kbd">Ctrl + L</kbd> Clear</span>
+        <span class="shortcut-item"><kbd class="kbd">Ctrl + C</kbd> Copy Prompt</span>
+        <span class="shortcut-item"><kbd class="kbd">Esc</kbd> Close Preview</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer-text">
+      Built with ❤️ &middot; AI Image Studio &copy; <span id="year"></span>
+    </p>
+  </footer>
+
+  <!-- ===== Loading Overlay ===== -->
+  <div id="loading-overlay" class="spinner-overlay" role="alertdialog" aria-label="Loading">
+    <div class="spinner-content">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="spinner-text">Generating your image...</p>
+    </div>
+  </div>
+
+  <!-- ===== Fullscreen Modal ===== -->
+  <div id="fullscreen-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close preview">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="fullscreen-image" src="" alt="Fullscreen preview" />
+    </div>
+  </div>
+
+  <!-- ===== Toast Container ===== -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===== Scripts ===== -->
+  <script src="js/storage.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/prompt.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/gallery.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
